@@ -1,0 +1,16 @@
+characters = {
+	GAR_sheikh_jihad_leader = {
+		name = "GAR_sheikh_name"
+
+		portraits = {
+			civilian = { large = "gfx/leaders/GAR/GAR_sheikh.dds" }
+		}
+
+		country_leader = {
+			ideology = jihadism
+			traits = { }
+			expire = "1965.1.1"
+			id = -1
+		}
+	}
+}

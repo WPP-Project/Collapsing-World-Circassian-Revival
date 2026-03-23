@@ -1,0 +1,533 @@
+focus_tree = {
+	id = GAR_focus_tree
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = GAR
+		}
+	}
+
+	default = no
+
+	# ========================================================
+	# —“¿–“Œ¬¿ﬂ ¬≈“ ¿ 1922
+	# ========================================================
+
+	focus = {
+		id = GAR_our_beginning
+		icon = GFX_focus_gar_dagger
+		x = 10
+		y = 0
+		cost = 3
+
+		completion_reward = {
+			add_political_power = 50
+		}
+	}
+
+	# ----------------- ¬≈“ ¿ ¿–Ã»» -----------------
+	focus = {
+		id = GAR_raise_army
+		icon = GFX_focus_gar_soldiers_line
+		prerequisite = { focus = GAR_our_beginning }
+		x = 7
+		y = 1
+		cost = 7
+
+		completion_reward = {
+			add_command_power = 10
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = GAR_ready_to_die
+		icon = GFX_focus_gar_green_moon_soldiers
+		prerequisite = { focus = GAR_raise_army }
+		x = 7
+		y = 2
+		cost = 7
+
+		completion_reward = {
+			add_timed_idea = { idea = GAR_ready_to_die_idea days = 210 }
+		}
+	}
+
+	focus = {
+		id = GAR_on_horses
+		icon = GFX_focus_gar_horse_officer
+		prerequisite = { focus = GAR_ready_to_die }
+		mutually_exclusive = { focus = GAR_on_feet }
+
+		x = 5
+		y = 3
+		cost = 5
+
+		completion_reward = {
+			add_ideas = GAR_cavalry_focus_idea
+		}
+	}
+
+	focus = {
+		id = GAR_on_feet
+		icon = GFX_focus_gar_german_soldiers
+		prerequisite = { focus = GAR_ready_to_die }
+		mutually_exclusive = { focus = GAR_on_horses }
+
+		x = 9
+		y = 3
+		cost = 5
+
+		completion_reward = {
+			add_ideas = GAR_infantry_focus_idea
+		}
+	}
+
+	focus = {
+		id = GAR_mobilize_forces
+		icon = GFX_focus_gar_three_arrows
+		prerequisite = {
+			focus = GAR_on_horses
+			focus = GAR_on_feet
+		}
+		x = 7
+		y = 4
+		cost = 7
+
+		completion_reward = {
+			add_manpower = 25000
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 7500
+				producer = ROOT
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment
+				amount = 1000
+				producer = ROOT
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	# ----------------- ¬≈“ ¿ œ–ŒÃ€ÿÀ≈ÕÕŒ—“» -----------------
+	focus = {
+		id = GAR_let_off_steam
+		icon = GFX_focus_gar_boiler
+		prerequisite = { focus = GAR_our_beginning }
+		x = 13
+		y = 1
+		cost = 7
+
+		completion_reward = {
+			add_political_power = 25
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = GAR_turn_on_machines
+		icon = GFX_focus_gar_factory
+		prerequisite = { focus = GAR_let_off_steam }
+		x = 11
+		y = 2
+		cost = 5
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = GAR_free_the_roads
+		icon = GFX_focus_gar_truck_tunnel
+		prerequisite = { focus = GAR_let_off_steam }
+		x = 15
+		y = 2
+		cost = 5
+
+		completion_reward = {
+			random_owned_controlled_state = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = GAR_brutal_conditions
+		icon = GFX_focus_gar_brutal
+		prerequisite = { focus = GAR_turn_on_machines }
+		prerequisite = { focus = GAR_free_the_roads }
+		x = 13
+		y = 3
+		cost = 7
+
+		completion_reward = {
+			add_timed_idea = { idea = GAR_brutal_conditions_idea days = 210 }
+		}
+	}
+
+	focus = {
+		id = GAR_control_factories
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = GAR_brutal_conditions }
+		x = 13
+		y = 4
+		cost = 7
+
+		completion_reward = {
+			add_political_power = 50
+			add_command_power = 20
+		}
+	}
+
+	# ========================================================
+	# œŒÀ»“»◊≈— ¿ﬂ ¬≈“ ¿
+	# ========================================================
+
+	focus = {
+		id = GAR_the_green_struggle
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = GAR_mobilize_forces }
+		prerequisite = { focus = GAR_control_factories }
+		x = 22
+		y = 0
+		cost = 7
+		available_if_capitulated = yes
+
+		completion_reward = {
+			add_political_power = 120
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = GAR_fate_of_ethem
+		icon = GFX_focus_gar_burning_officer
+		prerequisite = { focus = GAR_the_green_struggle }
+		x = 22
+		y = 1
+		cost = 7
+
+		completion_reward = {
+			country_event = { id = gar_political.1 }
+		}
+	}
+
+	focus = {
+		id = GAR_independent_jihad
+		icon = GFX_focus_gar_rifle_flag
+		prerequisite = { focus = GAR_fate_of_ethem }
+		available = { has_country_flag = gar_path_independent_jihad }
+		x = 22
+		y = 2
+		cost = 7
+
+		completion_reward = {
+			add_ideas = GAR_holy_war_spirit
+			set_cosmetic_tag = GAR_circassian_emirate
+		}
+	}
+
+	focus = {
+		id = GAR_circassian_brothers
+		icon = GFX_goal_generic_propaganda
+		prerequisite = { focus = GAR_independent_jihad }
+		x = 22
+		y = 3
+		cost = 7
+
+		completion_reward = {
+			add_manpower = 50000
+			1076 = { add_core_of = GAR }
+		}
+	}
+
+	focus = {
+		id = GAR_cleanse_anatolia
+		icon = GFX_goal_generic_attack_allies
+		prerequisite = { focus = GAR_circassian_brothers }
+		x = 22
+		y = 4
+		cost = 7
+
+		completion_reward = {
+			create_wargoal = { type = annex_everything target = OTO }
+			create_wargoal = { type = annex_everything target = TUR }
+		}
+	}
+
+	# ========================================================
+	# ¬Œ≈ÕÕ€≈ ¬≈“ »:  ≈Ã¿À»—“€, Œ—Ã¿Õ€ » —Œ¬≈“€
+	# ========================================================
+
+	# --- ¬≈“ ¿  ≈Ã¿À»—“Œ¬ ---
+	focus = {
+		id = GAR_war_with_turkey
+		icon = GFX_focus_gar_rifle_flag
+		prerequisite = { focus = GAR_cleanse_anatolia }
+		available = { has_war_with = TUR }
+		x = 18
+		y = 5
+		cost = 0
+
+		completion_reward = {
+			add_ideas = gar_holy_mobilization_idea
+		}
+	}
+
+	focus = {
+		id = GAR_youth_mobilization
+		icon = GFX_focus_gar_brutal
+		prerequisite = { focus = GAR_war_with_turkey }
+		x = 16
+		y = 6
+		cost = 7
+		completion_reward = { add_ideas = gar_lost_generation_idea add_manpower = 25430 }
+	}
+
+	focus = {
+		id = GAR_mountain_partisans
+		icon = GFX_focus_gar_dagger
+		prerequisite = { focus = GAR_war_with_turkey }
+		x = 20
+		y = 6
+		cost = 7
+		completion_reward = { add_ideas = gar_mountain_ambush_idea }
+	}
+
+	focus = {
+		id = GAR_brutal_executions
+		icon = GFX_focus_gar_burning_officer
+		prerequisite = { focus = GAR_youth_mobilization }
+		x = 16
+		y = 7
+		cost = 7
+		completion_reward = { add_ideas = gar_fear_of_command_idea }
+	}
+
+	focus = {
+		id = GAR_weapons_of_faithful
+		icon = GFX_focus_gar_three_arrows
+		prerequisite = { focus = GAR_mountain_partisans }
+		x = 20
+		y = 7
+		cost = 7
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 437 producer = ROOT }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 12 producer = ROOT }
+		}
+	}
+
+	focus = {
+		id = GAR_kemalist_subversion
+		icon = GFX_focus_gar_truck_tunnel
+		prerequisite = { focus = GAR_brutal_executions }
+		prerequisite = { focus = GAR_weapons_of_faithful }
+		x = 18
+		y = 8
+		cost = 7
+		completion_reward = { TUR = { add_stability = -0.11 add_war_support = -0.07 } }
+	}
+
+	focus = {
+		id = GAR_circassian_onslaught
+		icon = GFX_focus_gar_horse_officer
+		prerequisite = { focus = GAR_kemalist_subversion }
+		x = 18
+		y = 9
+		cost = 7
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { is_capital = yes }
+				create_unit = { division = "name = \"√‚‡‰Ëˇ ›ÚıÂÏ‡\" division_template = \"œÂıÓÚÌ‡ˇ ‰Ë‚ËÁËˇ\" start_experience_factor = 0.5" owner = ROOT }
+				create_unit = { division = "name = \"—‚ˇ˘ÂÌÌ˚È ÓÚˇ‰\" division_template = \"œÂıÓÚÌ‡ˇ ‰Ë‚ËÁËˇ\" start_experience_factor = 0.5" owner = ROOT }
+			}
+		}
+	}
+
+	# --- ¬≈“ ¿ Œ—Ã¿ÕŒ¬ ---
+	focus = {
+		id = GAR_war_with_ottomans
+		icon = GFX_focus_gar_three_arrows_2
+		prerequisite = { focus = GAR_cleanse_anatolia }
+		available = { has_war_with = OTO }
+		x = 26
+		y = 5
+		cost = 0
+
+		completion_reward = { add_ideas = gar_end_of_throne_idea }
+	}
+
+	focus = {
+		id = GAR_empire_decay
+		icon = GFX_focus_gar_german_soldiers
+		prerequisite = { focus = GAR_war_with_ottomans }
+		x = 24
+		y = 6
+		cost = 7
+		completion_reward = { OTO = { add_stability = -0.09 add_war_support = -0.05 } }
+	}
+
+	focus = {
+		id = GAR_work_to_death
+		icon = GFX_focus_gar_boiler
+		prerequisite = { focus = GAR_war_with_ottomans }
+		x = 28
+		y = 6
+		cost = 7
+		completion_reward = { add_ideas = gar_exhausted_rear_idea }
+	}
+
+	focus = {
+		id = GAR_elders_stubbornness
+		icon = GFX_focus_gar_soldiers_line
+		prerequisite = { focus = GAR_empire_decay }
+		x = 24
+		y = 7
+		cost = 7
+		completion_reward = { add_ideas = gar_staff_disagreements_idea }
+	}
+
+	focus = {
+		id = GAR_sultan_trophies
+		icon = GFX_focus_gar_three_arrows
+		prerequisite = { focus = GAR_work_to_death }
+		x = 28
+		y = 7
+		cost = 7
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 382 producer = ROOT }
+			add_equipment_to_stockpile = { type = train_equipment amount = 14 producer = ROOT }
+		}
+	}
+
+	focus = {
+		id = GAR_ottoman_uprisings
+		icon = GFX_focus_gar_truck_tunnel
+		prerequisite = { focus = GAR_elders_stubbornness }
+		prerequisite = { focus = GAR_sultan_trophies }
+		x = 26
+		y = 8
+		cost = 7
+		completion_reward = { OTO = { add_stability = -0.15 } }
+	}
+
+	focus = {
+		id = GAR_liberators_of_anatolia
+		icon = GFX_focus_gar_green_moon_soldiers
+		prerequisite = { focus = GAR_ottoman_uprisings }
+		x = 26
+		y = 9
+		cost = 7
+		completion_reward = { add_ideas = gar_liberators_idea }
+	}
+
+    # --- ¬≈“ ¿ —Œ¬≈“Œ¬ (TWR) ---
+	focus = {
+		id = GAR_the_great_gazavat
+		icon = GFX_goal_generic_major_war
+		prerequisite = { focus = GAR_circassian_onslaught }
+		prerequisite = { focus = GAR_liberators_of_anatolia }
+		available = { has_war_with = TWR } 
+		x = 22
+		y = 10
+		cost = 0
+
+		completion_reward = {
+			add_political_power = 83
+			add_war_support = 0.17
+		}
+	}
+
+	focus = {
+		id = GAR_mountain_fortresses
+		icon = GFX_goal_generic_construct_military
+		prerequisite = { focus = GAR_the_great_gazavat }
+		x = 20
+		y = 11
+		cost = 6
+
+		completion_reward = {
+			add_command_power = 14
+			army_experience = 11
+			every_owned_state = {
+				limit = { terrain = mountain }
+				add_building_construction = { type = bunker level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = GAR_snow_and_blood
+		icon = GFX_goal_generic_national_pride
+		prerequisite = { focus = GAR_the_great_gazavat }
+		x = 24
+		y = 11
+		cost = 5
+
+		completion_reward = {
+			add_manpower = 18456 
+			add_stability = -0.04 
+		}
+	}
+
+	focus = {
+		id = GAR_scavenged_arsenals
+		icon = GFX_focus_gar_three_arrows
+		prerequisite = { focus = GAR_mountain_fortresses }
+		prerequisite = { focus = GAR_snow_and_blood }
+		x = 22
+		y = 12
+		cost = 3
+
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 1127 producer = ROOT }
+			add_equipment_to_stockpile = { type = artillery_equipment amount = 34 producer = ROOT }
+			add_equipment_to_stockpile = { type = support_equipment amount = 89 producer = ROOT }
+		}
+	}
+
+	# --- ‘»Õ¿À --- 
+	focus = {
+		id = GAR_absolute_victory
+		icon = GFX_focus_gar_factory
+		prerequisite = { focus = GAR_scavenged_arsenals }
+		x = 22
+		y = 14
+		cost = 8
+
+		completion_reward = {
+			remove_ideas = gar_lost_generation_idea
+			remove_ideas = gar_fear_of_command_idea
+			remove_ideas = gar_exhausted_rear_idea
+			remove_ideas = gar_staff_disagreements_idea
+			add_political_power = 142
+			add_stability = 0.23
+		}
+	}
+}
